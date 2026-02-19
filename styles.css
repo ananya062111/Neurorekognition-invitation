@@ -1,0 +1,681 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0e27;
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#neuralCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Logo Bar */
+.logo-bar {
+    position: fixed;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    gap: 40px;
+    z-index: 100;
+    animation: fadeInDown 1s ease-out;
+    max-height: 140px;
+}
+
+.logo-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    height: 110px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.9));
+}
+
+.iedc-logo {
+    height: 120px;
+}
+
+.logo-placeholder {
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 150, 255, 0.1);
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* Slide Container */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.content-wrapper {
+    text-align: center;
+    max-width: 1200px;
+    padding: 145px 20px 20px 20px;
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+}
+
+/* Slide 1 Styles - Matching Poster */
+.dept-header {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #00d4ff;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    margin-bottom: 3px;
+    animation: fadeIn 1s ease-out;
+    text-transform: uppercase;
+}
+
+.uni-header {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #66e0ff;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+    animation: fadeIn 1s ease-out 0.2s both;
+    text-transform: uppercase;
+}
+
+.presents {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #4db8e8;
+    margin-bottom: 10px;
+    animation: fadeIn 1s ease-out 0.4s both;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    animation: glowPulse 2s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+    letter-spacing: 6px;
+}
+
+.glow-text {
+    color: #00b8e6;
+    text-shadow: 0 0 8px rgba(0, 180, 230, 0.6), 0 0 15px rgba(0, 180, 230, 0.4), 0 0 25px rgba(0, 150, 255, 0.3);
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #66e0ff;
+    margin-bottom: 10px;
+    animation: fadeIn 1.5s ease-out 0.8s both;
+    font-style: italic;
+}
+
+.collaboration {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #4db8e8;
+    margin: 5px 0 3px;
+    animation: fadeIn 1.5s ease-out 1s both;
+}
+
+.iedc-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #00d4ff;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    animation: fadeIn 1.5s ease-out 1.2s both;
+    text-transform: uppercase;
+}
+
+.brain-image {
+    margin: 30px 0;
+    animation: fadeIn 1.5s ease-out 1.4s both;
+}
+
+.brain-img {
+    max-width: 400px;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.6));
+}
+
+.event-info-bottom {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+    animation: fadeIn 1.5s ease-out 1.6s both;
+}
+
+.venue-info, .date-info {
+    text-align: center;
+}
+
+.venue-label, .date-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.venue-location, .time-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: #66e0ff;
+    letter-spacing: 1px;
+}
+
+.highlight {
+    color: #00d4ff;
+    font-weight: 600;
+}
+
+/* Slide 2 Styles */
+.question-text {
+    font-size: 3rem;
+    margin-bottom: 60px;
+    animation: fadeIn 1s ease-out;
+    line-height: 1.4;
+}
+
+.button-container {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    animation: fadeIn 1s ease-out 0.5s both;
+}
+
+.btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    padding: 25px 80px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #00d4ff, #0096ff);
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px rgba(0, 212, 255, 1);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 2px solid #666;
+}
+
+.btn-no:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #999;
+}
+
+.response-message {
+    margin-top: 40px;
+    font-size: 2rem;
+    min-height: 60px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Slide 3 Styles */
+.brain-graphic {
+    position: relative;
+    width: 350px;
+    height: 180px;
+    margin: 10px auto 15px;
+    animation: fadeIn 1s ease-out;
+}
+
+.brain-node {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, #00d4ff, #0096ff);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Connect nodes with lines */
+.brain-node::before,
+.brain-node::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.6), rgba(0, 212, 255, 0.2));
+    height: 2px;
+    transform-origin: left center;
+}
+
+.brain-node:nth-child(1) {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: 0s;
+}
+
+.brain-node:nth-child(1)::before {
+    width: 120px;
+    transform: rotate(45deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(1)::after {
+    width: 120px;
+    transform: rotate(-45deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(2) {
+    top: 30%;
+    left: 10%;
+    animation-delay: 0.6s;
+}
+
+.brain-node:nth-child(2)::before {
+    width: 150px;
+    transform: rotate(30deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(2)::after {
+    width: 100px;
+    transform: rotate(-60deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(3) {
+    top: 30%;
+    right: 10%;
+    animation-delay: 1.2s;
+}
+
+.brain-node:nth-child(3)::before {
+    width: 150px;
+    transform: rotate(150deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(3)::after {
+    width: 100px;
+    transform: rotate(-120deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(4) {
+    bottom: 10%;
+    left: 25%;
+    animation-delay: 1.8s;
+}
+
+.brain-node:nth-child(4)::before {
+    width: 120px;
+    transform: rotate(0deg);
+    top: 50%;
+    left: 50%;
+}
+
+.brain-node:nth-child(5) {
+    bottom: 10%;
+    right: 25%;
+    animation-delay: 2.4s;
+}
+
+.brain-node:nth-child(5)::before {
+    width: 120px;
+    transform: rotate(180deg);
+    top: 50%;
+    left: 50%;
+}
+
+.invitation-text {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    margin-top: 15px;
+    animation: fadeIn 1s ease-out 0.5s both;
+    color: #b3e5fc;
+}
+
+.final-details {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    gap: 60px;
+    animation: fadeIn 1s ease-out 1s both;
+}
+
+.final-venue, .final-datetime {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.final-venue div:first-child, .final-datetime div:first-child {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.final-venue div:last-child, .final-datetime div:last-child {
+    font-size: 1rem;
+    color: #66e0ff;
+    letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        text-shadow: 0 0 8px rgba(0, 180, 230, 0.6), 0 0 15px rgba(0, 180, 230, 0.4), 0 0 25px rgba(0, 150, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 12px rgba(0, 180, 230, 0.7), 0 0 20px rgba(0, 180, 230, 0.5), 0 0 30px rgba(0, 150, 255, 0.4);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(0, 212, 255, 1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .logo-bar {
+        padding: 0 40px;
+        gap: 30px;
+    }
+    .logo {
+        height: 90px;
+    }
+    .iedc-logo {
+        height: 100px;
+    }
+    .content-wrapper {
+        padding: 140px 20px 20px 20px;
+    }
+    .dept-header {
+        font-size: 1.5rem;
+        margin-top: 10px;
+    }
+    .uni-header {
+        font-size: 1.1rem;
+    }
+    .main-title {
+        font-size: 3.5rem;
+    }
+    .subtitle {
+        font-size: 1.3rem;
+    }
+    .question-text {
+        font-size: 2rem;
+    }
+    .btn {
+        font-size: 1.5rem;
+        padding: 20px 60px;
+    }
+    .brain-graphic {
+        width: 300px;
+        height: 200px;
+        margin: 15px auto 20px;
+    }
+    .invitation-text {
+        font-size: 1.6rem;
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+    .final-details {
+        margin-top: 20px;
+        gap: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-bar {
+        padding: 0 20px;
+        gap: 20px;
+        max-height: 100px;
+    }
+    .logo {
+        height: 70px;
+    }
+    .iedc-logo {
+        height: 80px;
+    }
+    .content-wrapper {
+        padding: 120px 15px 15px 15px;
+    }
+    .dept-header {
+        font-size: 1rem;
+        margin-top: 5px;
+    }
+    .uni-header {
+        font-size: 0.85rem;
+    }
+    .collaboration {
+        font-size: 0.9rem;
+    }
+    .presents {
+        font-size: 0.9rem;
+    }
+    .main-title {
+        font-size: 2rem;
+        letter-spacing: 3px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .event-info-bottom {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .button-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .final-details {
+        flex-direction: column;
+        gap: 30px;
+        margin-top: 15px;
+    }
+    .brain-graphic {
+        width: 200px;
+        height: 150px;
+        margin: 10px auto 15px;
+    }
+    .brain-node {
+        width: 35px;
+        height: 35px;
+    }
+    .brain-node::before,
+    .brain-node::after {
+        height: 1px;
+    }
+    .invitation-text {
+        font-size: 1.2rem;
+        margin-top: 15px;
+        margin-bottom: 20px;
+    }
+    .thank-you-logos {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .thank-you-title {
+        font-size: 3rem;
+    }
+    .thank-you-message {
+        font-size: 1.3rem;
+    }
+}
+
+
+/* Slide 4 - Thank You Page Styles */
+.thank-you-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #00b8e6;
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease-out;
+    text-shadow: 0 0 8px rgba(0, 180, 230, 0.6), 0 0 15px rgba(0, 180, 230, 0.4);
+}
+
+.thank-you-message {
+    font-size: 1.8rem;
+    color: #b3e5fc;
+    margin-bottom: 60px;
+    animation: fadeIn 1s ease-out 0.3s both;
+}
+
+.thank-you-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin: 60px 0;
+    animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.thank-you-logo {
+    height: 120px;
+    width: auto;
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+    transition: all 0.3s ease;
+}
+
+.thank-you-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.9));
+}
+
+.iedc-thank {
+    height: 130px;
+}
+
+.thank-you-dept {
+    margin-top: 60px;
+    animation: fadeIn 1s ease-out 0.9s both;
+}
+
+.thank-you-dept .dept-header {
+    margin-top: 0;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroRekognition - Poster Competition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="neuralCanvas"></canvas>
+    
+    <!-- Logo Bar (visible on all slides) -->
+    <div class="logo-bar">
+        <div class="logo-container">
+            <img src="IEM_logo (1).png" alt="IEM Logo" class="logo">
+        </div>
+        <div class="logo-container">
+            <img src="IEDC_logo.png" alt="IEDC Logo" class="logo iedc-logo">
+        </div>
+        <div class="logo-container">
+            <img src="UEM_logo.png" alt="UEM Logo" class="logo">
+        </div>
+    </div>
+
+    <!-- Slide 1: Event Information -->
+    <div class="slide active" id="slide1">
+        <div class="content-wrapper">
+            <div class="dept-header">DEPARTMENT OF CSE(IOT, CS, BT)</div>
+            <div class="uni-header">UNIVERSITY OF ENGINEERING AND MANAGEMENT</div>
+            <div class="collaboration">in collaboration with AWS Kiro</div>
+            <div class="presents">presents</div>
+            <h1 class="main-title glow-text">NeuroRekognitioN</h1>
+            <h2 class="subtitle">a poster competition on 'Neural Network'</h2>
+            <div class="collaboration">in collaboration with</div>
+            <div class="iedc-text">INNOVATION AND ENTREPRENEURSHIP DEVELOPMENT CELL</div>
+            <div class="brain-image">
+                <img src="https://i.imgur.com/placeholder-brain.png" alt="Neural Brain" class="brain-img" onerror="this.style.display='none';">
+            </div>
+            <div class="event-info-bottom">
+                <div class="venue-info">
+                    <div class="venue-label">BUDDHA AUDITORIUM</div>
+                    <div class="venue-location">UEM, KOLKATA</div>
+                </div>
+                <div class="date-info">
+                    <div class="date-label">20 FEBRUARY, 2026</div>
+                    <div class="time-label">04:10 P.M. ONWARDS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Interaction -->
+    <div class="slide" id="slide2">
+        <div class="content-wrapper">
+            <h2 class="question-text">Would you like to join<br><span class="glow-text">NeuroRekognition</span>?</h2>
+            <div class="button-container">
+                <button class="btn btn-yes" id="yesBtn">YES</button>
+                <button class="btn btn-no" id="noBtn">NO</button>
+            </div>
+            <div class="response-message" id="responseMessage"></div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Invitation (shown when YES is clicked) -->
+    <div class="slide" id="slide3">
+        <div class="content-wrapper">
+            <div class="dept-header">DEPARTMENT OF CSE(IOT, CS, BT)</div>
+            <div class="uni-header">UNIVERSITY OF ENGINEERING AND MANAGEMENT</div>
+            <div class="collaboration">in collaboration with AWS Kiro</div>
+            <div class="presents">presents</div>
+            <h1 class="main-title glow-text">NeuroRekognitioN</h1>
+            <div class="brain-graphic">
+                <div class="brain-node"></div>
+                <div class="brain-node"></div>
+                <div class="brain-node"></div>
+                <div class="brain-node"></div>
+                <div class="brain-node"></div>
+            </div>
+            <p class="invitation-text">
+                The <span class="highlight">University of Engineering and Management</span> 
+                cordially invites you to participate in <span class="glow-text">NeuroRekognitioN</span>
+            </p>
+            <div class="final-details">
+                <div class="final-venue">
+                    <div>BUDDHA AUDITORIUM</div>
+                    <div>UEM, KOLKATA</div>
+                </div>
+                <div class="final-datetime">
+                    <div>20 FEBRUARY, 2026</div>
+                    <div>04:10 P.M. ONWARDS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Thank You Page (shown when NO is clicked) -->
+    <div class="slide" id="slide4">
+        <div class="content-wrapper">
+            <h1 class="thank-you-title">Thank You</h1>
+            <p class="thank-you-message">We appreciate your time and consideration.</p>
+            
+            <div class="thank-you-logos">
+                <img src="IEM_logo (1).png" alt="IEM Logo" class="thank-you-logo">
+                <img src="IEDC_logo.png" alt="IEDC Logo" class="thank-you-logo iedc-thank">
+                <img src="UEM_logo.png" alt="UEM Logo" class="thank-you-logo">
+            </div>
+            
+            <div class="thank-you-dept">
+                <div class="dept-header">DEPARTMENT OF CSE(IOT, CS, BT)</div>
+                <div class="uni-header">UNIVERSITY OF ENGINEERING AND MANAGEMENT</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
